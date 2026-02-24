@@ -1,4 +1,5 @@
 import Config
+config :ash, policies: [show_policy_breakdowns?: true]
 
 # Configure your database
 config :req_is_life, ReqIsLife.Repo,
@@ -68,7 +69,7 @@ config :req_is_life, ReqIsLifeWeb.Endpoint,
   ]
 
 # Enable dev routes for dashboard and mailbox
-config :req_is_life, dev_routes: true
+config :req_is_life, dev_routes: true, token_signing_secret: "iQFSJgDBOObA4acplFaAF19Uok57wz3I"
 
 # Do not include metadata nor timestamps in development logs
 config :logger, :default_formatter, format: "[$level] $message\n"

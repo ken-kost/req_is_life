@@ -15,7 +15,8 @@ defmodule ReqIsLife.Application do
       # Start a worker by calling: ReqIsLife.Worker.start_link(arg)
       # {ReqIsLife.Worker, arg},
       # Start to serve requests, typically the last entry
-      ReqIsLifeWeb.Endpoint
+      ReqIsLifeWeb.Endpoint,
+      {AshAuthentication.Supervisor, [otp_app: :req_is_life]}
     ]
 
     # See https://hexdocs.pm/elixir/Supervisor.html
