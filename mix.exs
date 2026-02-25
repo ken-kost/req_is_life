@@ -41,6 +41,8 @@ defmodule ReqIsLife.MixProject do
   # Type `mix help deps` for examples and options.
   defp deps do
     [
+      {:mdex, "~> 0.7"},
+      {:ash_oban, "~> 0.4"},
       {:picosat_elixir, "~> 0.2"},
       {:sourceror, "~> 1.8", only: [:dev, :test]},
       {:ash_ai, "~> 0.5", path: "../ash_ai", override: true},

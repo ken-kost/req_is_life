@@ -1,4 +1,5 @@
 import Config
+config :req_is_life, Oban, testing: :manual
 config :req_is_life, token_signing_secret: "M6iqd4qT9aaj1h5RwhwBGjf3/73rmS8T"
 config :bcrypt_elixir, log_rounds: 1
 config :ash, policies: [show_policy_breakdowns?: true], disable_async?: true

@@ -7,6 +7,15 @@
 # General application configuration
 import Config
 
+config :ash_oban, pro?: false
+
+config :req_is_life, Oban,
+  engine: Oban.Engines.Basic,
+  notifier: Oban.Notifiers.Postgres,
+  queues: [default: 10, chat_responses: [limit: 10], conversations: [limit: 10]],
+  repo: ReqIsLife.Repo,
+  plugins: [{Oban.Plugins.Cron, []}]
+
 config :ash,
   allow_forbidden_field_for_relationships_by_default?: true,
   include_embedded_source_by_default?: false,
@@ -54,7 +63,7 @@ config :spark,
 config :req_is_life,
   ecto_repos: [ReqIsLife.Repo],
   generators: [timestamp_type: :utc_datetime],
-  ash_domains: [ReqIsLife.Accounts],
+  ash_domains: [ReqIsLife.Chat, ReqIsLife.Accounts],
   ash_authentication: [return_error_on_invalid_magic_link_token?: true]
 
 # Configure the endpoint

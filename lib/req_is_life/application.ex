@@ -11,6 +11,11 @@ defmodule ReqIsLife.Application do
       ReqIsLifeWeb.Telemetry,
       ReqIsLife.Repo,
       {DNSCluster, query: Application.get_env(:req_is_life, :dns_cluster_query) || :ignore},
+      {Oban,
+       AshOban.config(
+         Application.fetch_env!(:req_is_life, :ash_domains),
+         Application.fetch_env!(:req_is_life, Oban)
+       )},
       {Phoenix.PubSub, name: ReqIsLife.PubSub},
       # Start a worker by calling: ReqIsLife.Worker.start_link(arg)
       # {ReqIsLife.Worker, arg},

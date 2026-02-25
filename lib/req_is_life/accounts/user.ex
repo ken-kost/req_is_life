@@ -3,7 +3,6 @@ defmodule ReqIsLife.Accounts.User do
     otp_app: :req_is_life,
     domain: ReqIsLife.Accounts,
     data_layer: AshPostgres.DataLayer,
-    authorizers: [Ash.Policy.Authorizer],
     extensions: [AshAuthentication]
 
   authentication do
@@ -49,6 +48,10 @@ defmodule ReqIsLife.Accounts.User do
       prepare AshAuthentication.Preparations.FilterBySubject
     end
 
+    read :get_all_users do
+      description "Get all users"
+    end
+
     read :get_by_email do
       description "Looks up a user by their email"
       get_by :email
@@ -88,12 +91,6 @@ defmodule ReqIsLife.Accounts.User do
       end
 
       run AshAuthentication.Strategy.MagicLink.Request
-    end
-  end
-
-  policies do
-    bypass AshAuthentication.Checks.AshAuthenticationInteraction do
-      authorize_if always()
     end
   end
 
